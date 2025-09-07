@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor</title>
+    <!-- Incluyendo Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f1e3;
+            overflow: hidden; /* Para que el confeti no cause barras de desplazamiento */
+        }
+        .heart-beat {
+            animation: heartBeat 1.5s infinite;
+        }
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .fade-in {
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos y animación para el confeti */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none; /* Para que no bloquee los clics */
+        }
+
+        .confetti-heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff6b6b;
+            transform: rotate(45deg);
+        }
+
+        .confetti-heart::before,
+        .confetti-heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #ff6b6b;
+        }
+
+        .confetti-heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .confetti-heart::after {
+            top: 0;
+            left: -10px;
+        }
+
+        /* Animación para los corazones */
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotateZ(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotateZ(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 text-center text-[#4b4b4b]">
+    <!-- Contenedor para el confeti, inicialmente oculto -->
+    <div id="confettiContainer" class="confetti-container hidden"></div>
+
+    <!-- Música de fondo: oculta y con reproducción automática. Reemplaza la URL con la de tu canción. -->
+    <!-- Puedes encontrar canciones sin copyright en sitios como Pixabay Music. -->
+    <audio id="background-music" src="https://suno.com/s/W7uzORB92qME3oL1" autoplay loop volume="0.3"></audio>
+
+    <div class="max-w-xl mx-auto bg-[#fff] p-8 rounded-3xl shadow-2xl border-4 border-[#ff7979] transform transition-transform hover:scale-[1.02] duration-300 relative z-10">
+        <!-- Título principal -->
+        <h1 class="text-4xl md:text-5xl font-bold mb-4 text-[#ff7979] animate-pulse">¡Para mi persona favorita!</h1>
+        
+        <!-- Mensaje de apertura -->
+        <p class="text-xl md:text-2xl mb-8 font-semibold">Hola mi amor, te he creado esta pequeña página.</p>
+        <p class="text-lg md:text-xl mb-8">Por favor, haz clic en el corazón para descubrir algo especial para ti.</p>
+
+        <!-- Botón interactivo para revelar el mensaje -->
+        <button id="revealBtn" class="bg-[#ff7979] text-white p-6 rounded-full shadow-lg hover:bg-[#eb4d4b] transition-all duration-300 transform heart-beat mb-8">
+            <span class="text-4xl">❤️</span>
+        </button>
+
+        <!-- Contenedor del mensaje secreto (inicialmente oculto) -->
+        <div id="secretMessage" class="hidden mt-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-[#ff6b6b] fade-in">¡Te amo!</h2>
+            <p class="text-lg md:text-xl mb-6 fade-in">Eres la luz de mi vida, mi mayor inspiración y la razón de mi felicidad. Cada momento contigo es un tesoro que guardo en mi corazón. Gracias por ser tan increíblemente tú.</p>
+            <div class="w-full max-w-sm mx-auto rounded-xl overflow-hidden shadow-xl border-4 border-[#ff7979] fade-in">
+                <!-- Reemplaza la URL de la imagen aquí -->
+                <img src="https://i.imgur.com/hIsSDjm.jpeg" alt="Imagen romántica" class="w-full h-auto object-cover">
+            </div>
+        </div>
+
+        <!-- Mensaje final -->
+        <p class="text-sm mt-8 opacity-70">Con todo mi cariño, tu novio.</p>
+    </div>
+
+    <script>
+        // Obtiene los elementos del DOM
+        const revealBtn = document.getElementById('revealBtn');
+        const secretMessage = document.getElementById('secretMessage');
+        const confettiContainer = document.getElementById('confettiContainer');
+
+        // Función para crear un corazón de confeti
+        function createConfetti() {
+            const heart = document.createElement('div');
+            heart.classList.add('confetti-heart');
+            
+            // Posición aleatoria
+            heart.style.left = `${Math.random() * 100}vw`;
+            // Tamaño aleatorio
+            const size = `${Math.random() * 15 + 5}px`;
+            heart.style.width = size;
+            heart.style.height = size;
+            heart.style.animation = `fall ${Math.random() * 2 + 3}s linear infinite`;
+            heart.style.animationDelay = `-${Math.random() * 2}s`;
+            
+            confettiContainer.appendChild(heart);
+            
+            // Elimina el corazón después de la animación para limpiar el DOM
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Escucha el evento de clic en el botón
+        revealBtn.addEventListener('click', () => {
+            // Muestra el mensaje secreto
+            secretMessage.classList.remove('hidden');
+            // Opcional: Oculta el botón después del clic
+            revealBtn.style.display = 'none';
+
+            // Muestra el contenedor del confeti
+            confettiContainer.classList.remove('hidden');
+            
+            // Crea muchos corazones de confeti
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createConfetti, i * 100);
+            }
+        });
+    </script>
+</body>
+</html>
